@@ -46,3 +46,37 @@ app.*.map.json
 
 # Environment variables
 .env
+
+# --- Rules inherited from the former monorepo root .gitignore ---
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+
+# Flutter
+.dart_tool/
+.packages
+/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+android/.gradle/
+
+# Firebase secrets
+google-services.json
+**/google-services.json
+GoogleService-Info.plist
