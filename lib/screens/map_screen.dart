@@ -289,10 +289,12 @@ class _MapScreenState extends State<MapScreen> {
                   ),
                   children: [
                     TileLayer(
+                      // Esri street/satellite tiles: no API key, and the
+                      // OSM tile servers 403 app usage from shared IPs.
                       urlTemplate: isDark
-                          ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-                          : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      subdomains: isDark ? const ['a', 'b', 'c', 'd'] : const [],
+                          ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                          : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+                      subdomains: const [],
                       userAgentPackageName: 'com.visiobin.app',
                     ),
                     if (_navigationRoute != null)
